@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f1eee6;
+  --paper-card: #fbf9f4;
+  --ink: #16233a;
+  --ink-soft: #2c4a6e;
+  --slate: #6b7686;
+  --line: #d8d2c4;
+  --amber: #d98e2b;
+  --amber-soft: #f4dfb8;
+  --danger: #b5432f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-card: var(--paper-card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-slate: var(--slate);
+  --color-line: var(--line);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-danger: var(--danger);
+  --font-display: var(--font-condensed);
+  --font-body: var(--font-body-sans);
+  --font-mono: var(--font-mono-tech);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body-sans), Arial, Helvetica, sans-serif;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--amber-soft);
+  color: var(--ink);
+}
+
+/* thin scrollbar to match the technical/utility feel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.msg-enter {
+  animation: rise 0.28s ease-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+.card-lift {
+  box-shadow: 0 1px 2px rgba(22, 35, 58, 0.04);
+  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+.card-lift:hover {
+  box-shadow: 0 4px 14px rgba(22, 35, 58, 0.08);
+  transform: translateY(-1px);
+}
+
+.scroll-fade-top {
+  mask-image: linear-gradient(to bottom, transparent 0, black 20px);
+}
